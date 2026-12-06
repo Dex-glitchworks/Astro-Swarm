@@ -342,13 +342,13 @@ private:
 
 int main()
 {
-    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Space Invaders");
+    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "ASTRO SWARM");
     InitAudioDevice();
 
-    ship = LoadTexture("Pixel-Art Spaceship Sprite.png");
-    background = LoadTexture("bg.png");
-    bullets = LoadTexture("bullet.png");
-    ene = LoadTexture("enemy.png");
+    ship = LoadTexture("sprites/Pixel-Art Spaceship Sprite.png");
+    background = LoadTexture("sprites/bg.png");
+    bullets = LoadTexture("sprites/bullet.png");
+    ene = LoadTexture("sprites/enemy.png");
 
     Music bgMusic = LoadMusicStream("backgroundmusic.mp3");
     PlayMusicStream(bgMusic);
@@ -391,8 +391,6 @@ int main()
 
             bull.Update(deltaTime);
             waveManager.Update(deltaTime);
-
-            // Check each spawned enemy against the bullet and the ship.
             for (enemy& currentEnemy : waveManager.enemies)
             {
                 if (!currentEnemy.isAlive || !currentEnemy.hasSpawned)
@@ -433,8 +431,6 @@ int main()
                 40,
                 WHITE
             );
-
-            
         }
         else
         {
